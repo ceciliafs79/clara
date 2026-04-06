@@ -1,0 +1,85 @@
+.body{
+    background-color: black];
+}
+.tela{
+    width: 320px;
+    height: 600px;
+    border: 10px solid black;
+    border-radius: 20px;
+    background: #4762f0;
+    
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 95px;
+    background:linear-gradient(
+        to bottom,
+        #a7dbe8 0%,
+        #8cc9e5 40%,
+        #6aa6f5 70%,
+        #4762f0 100%
+    );
+
+}
+.tela::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:url(imgs/inifinito.png);
+    background-size:contain;
+    background-repeat: no-repeat;
+    background-position: center 20%;
+    
+    top:40%;
+    right:20%;
+    
+    opacity:0.42;
+}
+.meialua{
+    width:250px;
+    height:95px;
+    padding:3px;
+    background-color: beige;
+    margin-top: 500px;
+    border-radius: 500px 500px 0 0;
+}
+.img2{
+
+}
+.botao{
+position:relative;
+width:30px;
+height: 30px;
+left:110px;
+
+}
+
+.botao img{
+position: absolute;
+width:125px;
+height:125px;
+padding:5px;
+top: -55px;
+left:-55px;
+border-radius:140px;
+
+}
+
+
+.link-botao{
+    text-decoration:none;
+    display:inline-block
+}
+.botao:hover{
+    box-shadow:0 0 25px white;
+    transform:scale(1.05);
+}
+
+/* efeito quando clica */
+.botao:active{
+    transform:scale(0.92);
+    box-shadow:0 0 10px rgba(255,255,255,0.4);
+}

@@ -1,0 +1,205 @@
+@charset "UTF-8";
+
+/* Centraliza tudo na tela */
+body{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #4762f0;
+}
+
+/* Simulação de celular */
+.tela{
+    width: 320px;
+    height: 600px;
+    border: 10px solid black;
+    border-radius: 20px;
+    background: #4762f0;
+    
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 95px;
+
+   background:
+    linear-gradient(to right, rgba(255,255,255,0.05) 2px, transparent 2px),
+    linear-gradient(to right, rgba(255,255,255,0.05) 4px, transparent 4px),
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px);
+
+    background-size:
+    12px 100%,
+    18px 100%,
+    7px 100%;
+
+    background-color:#4762f0;
+
+
+}
+.borda-externa{
+    height: 149px;
+    width: 149px;
+    padding: 10px;
+    border-radius: 9px;
+    background-color:#4762f0;
+    border: 5px silver solid;
+
+}
+
+/* Fonte */
+@font-face {
+    font-family: Siffon;
+    src: url(fonts/SIFONN_PRO.otf);
+}
+
+/* Logo quadrada externa*/
+.logo{
+    position: relative;
+    width: 200px;
+    height: 200px;
+    
+    border-radius: 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.img{
+    position:absolute;
+    width:2px;
+    height:10px;
+    top:20px;
+    left:20px;
+}
+
+
+
+
+
+
+/* Texto */
+h1{
+    font-family: 'Siffon', sans-serif;
+    color: antiquewhite;
+    margin-top: -30px;
+    margin-left: -55px;
+    font-size: 33px;
+    font-weight:100px;
+    
+    
+}
+
+/* Botão */
+.botao{
+    padding: 5px 5px;
+    height: 80px;
+    width:85px;
+    border-radius: 90px;
+    border: none;
+    font-size: 16px;
+    background-image: linear-gradient(#4762f0,#a7dbe8);
+        transition:0.2s;
+
+}
+.link-botao{
+    text-decoration:none;
+    display:inline-block
+}
+.botao:hover{
+    box-shadow:0 0 25px white;
+    transform:scale(1.05);
+}
+
+/* efeito quando clica */
+.botao:active{
+    transform:scale(0.92);
+    box-shadow:0 0 10px rgba(255,255,255,0.4);
+}
+.seta{
+    position:relative;
+    width:90px;
+    height:60px;
+
+}
+.linha{
+    position:absolute;
+    width:59px;
+    height:14px;
+    background:white;
+    top:70%;
+    left: 10px;
+    border-radius: 4px;
+    transform:translateY(-50%);
+}
+.diagonal{
+    position:absolute;
+    width:44px;
+    height:14px;
+    background:white;
+    right:0;
+    
+}
+
+.cima{
+    top:25px;
+    transform:rotate(45deg);
+    right:15px;
+    border-radius: 4px;
+}
+
+.baixo{
+    bottom:-29px;
+    border-radius: 4px;
+    transform:rotate(-45deg);
+    top:45px;
+    right:15px
+    
+    
+}
+
+/* Cantos em L */        
+.canto{
+    position:absolute;
+    width: 40px;
+    height:20px;
+    
+}
+
+/* 4 cantos */
+.tl{
+    top:-70px;
+    left: -64px;
+    border-top:4.5px solid white;
+    border-left:4.5px solid white;
+    border-radius: 4px;
+}
+
+.tr{
+    top:-70px;
+    right:-20px;
+    border-top:4.5px solid white;
+    border-right:4.5px solid white;
+    border-radius: 4px;
+
+}
+
+.bl{
+    bottom: -25px;
+    left: -64px;
+    border-bottom:4.5px solid white;
+    border-left:4.5px solid white;
+border-radius: 4px;
+
+}
+
+.br{
+    bottom:-25px;
+    right: -20px;
+    border-bottom:4.5px solid white;
+    border-right:4.5px solid white;
+    border-radius: 4px;
+
+}

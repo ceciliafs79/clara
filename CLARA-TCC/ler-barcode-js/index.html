@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanner</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 20px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.header {
+    background: #667eea;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.camera-area {
+    padding: 20px;
+    background: black;
+}
+
+#camera {
+    width: 100%;
+    min-height: 300px;
+}
+
+.status {
+    text-align: center;
+    padding: 10px;
+    background: #eee;
+}
+
+.resultado-area {
+    padding: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+}
+
+.alerta {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.perigo {
+    background: #ffe5e5;
+    color: red;
+}
+
+.seguro {
+    background: #e5ffe5;
+    color: green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h2>Aponte a câmera</h2>
+</div>
+
+<div class="camera-area" id="cameraArea">
+<div id="camera"></div>
+</div>
+
+<div class="status" id="status">Iniciando...</div>
+
+<div class="resultado-area">
+<div id="resultado"></div>
+</div>
+
+<button onclick="reiniciarScanner()">Escanear novamente</button>
+
+</div>
+
+<script src="https://unpkg.com/quagga/dist/quagga.min.js"></script>
+
+<script>
+let scannerAtivo = false;
+
+// INICIAR SCANNER
+function iniciarScanner() {
+
+    Quagga.init({
+        inputStream: {
+            type: "LiveStream",
+            target: document.querySelector('#camera'),
+            constraints: {
+                facingMode: "environment"
+            }
+        },
+        decoder: {
+            readers: ["ean_reader", "code_128_reader"]
+        }
+    }, function(err) {
+
+        if (err) {
+            document.getElementById("status").innerText = "Erro na câmera";
+            return;
+        }
+
+        Quagga.start();
+        scannerAtivo = true;
+        document.getElementById("status").innerText = "Escaneando...";
+    });
+
+    Quagga.onDetected(function(data) {
+
+        if (!scannerAtivo) return;
+
+        scannerAtivo = false;
+
+        let codigo = data.codeResult.code;
+
+        Quagga.stop();
+
+        // some câmera
+        document.getElementById("camera").innerHTML = "";
+        document.getElementById("cameraArea").style.display = "none";
+
+        document.getElementById("status").innerText = "Buscando produto...";
+
+        buscarProduto(codigo);
+    });
+}
+
+// BUSCAR PRODUTO
+async function buscarProduto(codigo) {
+
+    let resultado = document.getElementById("resultado");
+
+    resultado.innerHTML = "Carregando...";
+
+    try {
+        let res = await fetch(`https://world.openfoodfacts.org/api/v0/product/${codigo}.json`);
+        let dados = await res.json();
+
+        if (dados.status === 1) {
+
+            let p = dados.product;
+            let nome = p.product_name || "Produto";
+
+            let texto = (p.ingredients_text || "").toLowerCase();
+
+            let temGluten = texto.includes("trigo");
+            let temLeite = texto.includes("leite");
+
+            let html = `<h3>${nome}</h3>`;
+
+            html += temGluten
+                ? `<div class="alerta perigo">Contém glúten</div>`
+                : `<div class="alerta seguro">Sem glúten</div>`;
+
+            html += temLeite
+                ? `<div class="alerta perigo">Contém lactose</div>`
+                : `<div class="alerta seguro">Sem lactose</div>`;
+
+            resultado.innerHTML = html;
+
+            document.getElementById("status").innerText = "Produto encontrado";
+
+        } else {
+            resultado.innerHTML = "Produto não encontrado";
+        }
+
+    } catch {
+        resultado.innerHTML = "Erro na busca";
+    }
+}
+
+// REINICIAR
+function reiniciarScanner() {
+
+    document.getElementById("cameraArea").style.display = "block";
+    document.getElementById("camera").innerHTML = "";
+    document.getElementById("resultado").innerHTML = "";
+
+    iniciarScanner();
+}
+
+// INICIAR
+window.onload = iniciarScanner;
+</script>
+
+</body>
+</html>
